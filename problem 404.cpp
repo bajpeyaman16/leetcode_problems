@@ -1,19 +1,25 @@
-class Solution:
-    def sumOfLeftLeaves(self, root):
-        if not root:
-            return 0
+class Solution {
+public:
+    int sumOfLeftLeaves(TreeNode* root) {
+        if (root == nullptr) {
+            return 0;
+        }
 
-        total = 0
+        int sum = 0;
 
-        # Check if the left child is a leaf
-        if root.left:
-            if not root.left.left and not root.left.right:
-                total += root.left.val
-            else:
-                total += self.sumOfLeftLeaves(root.left)
+        if (root->left) {
+            // Check if left child is a leaf
+            if (root->left->left == nullptr &&
+                root->left->right == nullptr) {
+                sum += root->left->val;
+            } else {
+                sum += sumOfLeftLeaves(root->left);
+            }
+        }
 
-        # Traverse the right subtree
-        if root.right:
-            total += self.sumOfLeftLeaves(root.right)
+        // Traverse right subtree
+        sum += sumOfLeftLeaves(root->right);
 
-        return total
+        return sum;
+    }
+};
