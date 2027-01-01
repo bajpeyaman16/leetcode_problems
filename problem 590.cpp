@@ -1,15 +1,20 @@
-class Solution:
-    def postorder(self, root: 'Node') -> List[int]:
-        result = []
 
-        def dfs(node):
-            if not node:
-                return
+class Solution {
+public:
+    vector<int> postorder(Node* root) {
+        vector<int> result;
 
-            for child in node.children:
-                dfs(child)
+        function<void(Node*)> dfs = [&](Node* node) {
+            if (node == nullptr) return;
 
-            result.append(node.val)
+            for (Node* child : node->children) {
+                dfs(child);
+            }
 
-        dfs(root)
-        return result
+            result.push_back(node->val);
+        };
+
+        dfs(root);
+        return result;
+    }
+};
